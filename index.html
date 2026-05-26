@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamukunji Wholesale Catalog</title>
+    <style>
+      :root {
+        --ink: #151515;
+        --muted: #69655d;
+        --line: #ded8cc;
+        --paper: #f6f4ef;
+        --green: #1fa855;
+        --amber: #f1b13b;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        min-height: 72vh;
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4)),
+          url("https://www.businessdailyafrica.com/resource/blob/4517100/1db1fc0133d9879656d1b2dc71a17d44/kamukunji-market-jpg-data.jpg")
+            center / cover;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 20px 0;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        font-weight: 900;
+      }
+
+      .logo-mark {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: #151515;
+        background: var(--amber);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      }
+
+      .logo-text {
+        display: grid;
+        line-height: 1.05;
+      }
+
+      .logo-text span:first-child {
+        font-size: 1.02rem;
+      }
+
+      .logo-text span:last-child {
+        color: #ddd6ca;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .hero-inner {
+        max-width: 760px;
+        padding: 78px 0 70px;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: #e3ddcf;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: 22px;
+        font-size: clamp(2.65rem, 7vw, 5.5rem);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 640px;
+        margin-bottom: 28px;
+        color: #f0ece2;
+        font-size: clamp(1rem, 2.5vw, 1.18rem);
+        line-height: 1.7;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 13px 18px;
+        cursor: pointer;
+        font-weight: 850;
+        transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        color: #fff;
+        background: var(--green);
+      }
+
+      .button-primary:hover {
+        background: #168943;
+      }
+
+      .button-dark {
+        width: 100%;
+        color: #fff;
+        background: var(--ink);
+      }
+
+      .button-dark:hover {
+        background: #333;
+      }
+
+      main {
+        padding: 36px 0 64px;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(240px, 1fr) auto auto;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+
+      .search {
+        position: relative;
+      }
+
+      .search svg {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        width: 19px;
+        height: 19px;
+        transform: translateY(-50%);
+        color: #777168;
+      }
+
+      .search input,
+      .filter-select {
+        width: 100%;
+        min-height: 50px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      .search input {
+        padding: 0 16px 0 46px;
+      }
+
+      .filter-select {
+        min-width: 172px;
+        padding: 0 14px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 28px 0 18px;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(1.75rem, 4vw, 2.45rem);
+        line-height: 1.08;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+
+      .chip {
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0 15px;
+        color: #3a3936;
+        background: #fff;
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .chip.active {
+        border-color: var(--ink);
+        color: #fff;
+        background: var(--ink);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .product-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+      }
+
+      .product-card[hidden] {
+        display: none;
+      }
+
+      .product-card img {
+        width: 100%;
+        aspect-ratio: 1 / 0.8;
+        object-fit: cover;
+        background: #e5dfd4;
+      }
+
+      .product-body {
+        padding: 17px;
+      }
+
+      .product-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 750;
+      }
+
+      .badge {
+        border-radius: 999px;
+        padding: 4px 8px;
+        color: #135b32;
+        background: #dff4e6;
+        white-space: nowrap;
+      }
+
+      .product-card h3 {
+        min-height: 54px;
+        margin-bottom: 10px;
+        font-size: 1.13rem;
+        line-height: 1.28;
+      }
+
+      .price {
+        margin-bottom: 16px;
+        color: #0c7836;
+        font-size: 1.48rem;
+        font-weight: 950;
+      }
+
+      .empty-state {
+        display: none;
+        border: 1px dashed #bcb4a5;
+        border-radius: 8px;
+        padding: 28px;
+        color: var(--muted);
+        background: #fff;
+        text-align: center;
+      }
+
+      .empty-state.visible {
+        display: block;
+      }
+
+      .trust-band {
+        margin-top: 58px;
+        border-block: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        padding: 42px 0;
+      }
+
+      .trust-grid h3 {
+        margin-bottom: 10px;
+        font-size: 1.32rem;
+      }
+
+      .trust-grid p {
+        margin-bottom: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .contact {
+        margin-top: 54px;
+        padding: 48px 24px;
+        border-radius: 8px;
+        color: #fff;
+        text-align: center;
+        background: #151515;
+      }
+
+      .contact h2 {
+        margin-bottom: 14px;
+      }
+
+      .contact p {
+        max-width: 610px;
+        margin: 0 auto 24px;
+        color: #e8e2d8;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 980px) {
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .search {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          min-height: 76vh;
+        }
+
+        .topbar {
+          align-items: flex-start;
+        }
+
+        .hero-inner {
+          padding: 56px 0 48px;
+        }
+
+        .toolbar,
+        .product-grid,
+        .trust-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header {
+          display: block;
+        }
+
+        .section-header .muted {
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="container">
+        <header class="topbar" aria-label="Store header">
+          <a class="logo" href="#">
+            <span class="logo-mark" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+                <path d="M4 10.5 12 5l8 5.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-8Z" stroke="currentColor" stroke-width="2" />
+                <path d="M8 20v-7h8v7" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </span>
+            <span class="logo-text">
+              <span>Kamukunji Wholesale</span>
+              <span>Catalog</span>
+            </span>
+          </a>
+
+          <a class="button button-primary" href="https://wa.me/254726815632" target="_blank" rel="noreferrer">
+            WhatsApp
+          </a>
+        </header>
+
+        <div class="hero-inner">
+          <p class="eyebrow">Kamukunji Wholesale Store</p>
+          <h1>Wholesale Products Delivered Across Kenya</h1>
+          <p class="hero-copy">
+            Browse fast-moving Kamukunji products, filter by category, and order
+            directly through WhatsApp for bulk pricing and countrywide delivery.
+          </p>
+          <a class="button button-primary" href="https://wa.me/254726815632" target="_blank" rel="noreferrer">
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="container" aria-labelledby="catalog-title">
+        <div class="toolbar" aria-label="Product filters">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m21 21-4.2-4.2m2.2-5.3a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search products, e.g. pressure cooker" />
+          </label>
+
+          <select id="categorySelect" class="filter-select" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+
+          <select id="priceSelect" class="filter-select" aria-label="Filter by price">
+            <option value="all">All prices</option>
+            <option value="under1000">Under KSh 1,000</option>
+            <option value="1000to4000">KSh 1,000 - 4,000</option>
+            <option value="over4000">Above KSh 4,000</option>
+          </select>
+        </div>
+
+        <div class="section-header">
+          <h2 id="catalog-title">Latest Products</h2>
+          <p class="muted" id="resultCount">Showing all products</p>
+        </div>
+
+        <div class="categories" id="categoryChips" aria-label="Popular categories"></div>
+        <div class="product-grid" id="products"></div>
+        <div class="empty-state" id="emptyState">No products match those filters.</div>
+      </section>
+
+      <section class="trust-band">
+        <div class="container trust-grid">
+          <article>
+            <h3>Affordable Wholesale Prices</h3>
+            <p>Competitive Kamukunji pricing for resellers and businesses.</p>
+          </article>
+          <article>
+            <h3>Countrywide Delivery</h3>
+            <p>We send products across Kenya through trusted courier partners.</p>
+          </article>
+          <article>
+            <h3>Fast WhatsApp Orders</h3>
+            <p>Place orders instantly and receive quick responses from our team.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="contact">
+          <h2>Ready To Order?</h2>
+          <p>Contact us directly on WhatsApp for prices, bulk orders, and delivery.</p>
+          <a class="button button-primary" href="https://wa.me/254726815632" target="_blank" rel="noreferrer">
+            Chat on WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "12 pcs squared melamine plates",
+          price: "KSh 2,200",
+          amount: 2200,
+          image: "https://kamukunji.co.ke/wp-content/uploads/2024/01/IMG-20221025-WA0015-1.jpg",
+          category: "Kitchenware",
+          tag: "On sale",
+        },
+        {
+          id: 2,
+          name: "12-Liter Aluminum Pressure Cooker",
+          price: "KSh 4,800",
+          amount: 4800,
+          image: "https://kamukunji.co.ke/wp-content/uploads/2024/02/WhatsApp-Image-2024-02-07-at-10.27.33_dc03e8e4.jpg",
+          category: "Kitchenware",
+          tag: "In stock",
+        },
+        {
+          id: 3,
+          name: "13-Piece Cup Saucer Set",
+          price: "KSh 3,360",
+          amount: 3360,
+          image: "https://kamukunji.co.ke/wp-content/uploads/2024/02/WhatsApp-Image-2024-01-25-at-09.18.28_aa03d28e-700x700.jpg",
+          category: "Kitchenware",
+          tag: "On sale",
+        },
+        {
+          id: 4,
+          name: "15L Aluminum Explosion Proof Pressure Cooker",
+          price: "KSh 5,000",
+          amount: 5000,
+          image: "https://kamukunji.co.ke/wp-content/uploads/2024/01/IMG-20221108-WA0000-1.jpg",
+          category: "Kitchenware",
+          tag: "Bulk buy",
+        },
+        {
+          id: 5,
+          name: "6x6 Woollen Duvet Cover Set",
+          price: "KSh 4,160",
+          amount: 4160,
+          image: "https://kamukunji.co.ke/wp-content/uploads/2024/01/c8-2-1.jpg",
+          category: "Bedding",
+          tag: "Top rated",
+        },
+        {
+          id: 6,
+          name: "Classy Unbreakable Thermos",
+          price: "KSh 960",
+          amount: 960,
+          image: "https://kamukunji.co.ke/wp-content/uploads/2024/01/IMG-20221025-WA0008-1.jpg",
+          category: "Kitchenware",
+          tag: "Fast moving",
+        },
+        {
+          id: 7,
+          name: "SmartBase Hats and Caps",
+          price: "KSh 250",
+          amount: 250,
+          image: "https://smartbasewholesalers.co.ke/assets/images/image28.jpg?v=f8a7ddab",
+          category: "Accessories",
+          tag: "Wholesale",
+        },
+        {
+          id: 8,
+          name: "SmartBase Leather Belts",
+          price: "KSh 250",
+          amount: 250,
+          image: "https://smartbasewholesalers.co.ke/assets/images/image39.jpg?v=f8a7ddab",
+          category: "Accessories",
+          tag: "Wholesale",
+        },
+        {
+          id: 9,
+          name: "Steel Door Hinges Pack",
+          price: "KSh 350",
+          amount: 350,
+          image: "https://beaku.co.ke/images/products/aluminum-door-hinges-butterfly-x7259t43.jpeg",
+          category: "Hardware",
+          tag: "In stock",
+        },
+        {
+          id: 10,
+          name: "Claw Hammer",
+          price: "KSh 750",
+          amount: 750,
+          image: "https://www.toolshack.co.ke/web/image/product.product/36499/image_1024/%5BHCH80808%5D%20CLAW%20HAMMER%20HCH80808?unique=93dbac6",
+          category: "Hardware",
+          tag: "Fast moving",
+        },
+        {
+          id: 11,
+          name: "Heavy Duty Padlock",
+          price: "KSh 650",
+          amount: 650,
+          image: "https://www.toolshack.co.ke/web/image/product.product/39342/image_1024/%5BTC262%5D%20PADLOCK%20TRI%20CIRCLE%2025MM%20-%20TC262?unique=0137d93",
+          category: "Hardware",
+          tag: "Wholesale",
+        },
+        {
+          id: 12,
+          name: "Industrial Screws Pack",
+          price: "KSh 500",
+          amount: 500,
+          image: "https://paintshardware.co.ke/wp-content/uploads/2020/08/screws-600x514.jpg",
+          category: "Hardware",
+          tag: "Bulk buy",
+        },
+      ];
+
+      const whatsappNumber = "254726815632";
+      const categories = ["All", ...new Set(products.map((product) => product.category))];
+      const productList = document.querySelector("#products");
+      const categoryChips = document.querySelector("#categoryChips");
+      const categorySelect = document.querySelector("#categorySelect");
+      const priceSelect = document.querySelector("#priceSelect");
+      const searchInput = document.querySelector("#searchInput");
+      const resultCount = document.querySelector("#resultCount");
+      const emptyState = document.querySelector("#emptyState");
+
+      let activeCategory = "All";
+
+      function normalize(value) {
+        return value.toLowerCase().trim();
+      }
+
+      function priceMatches(product) {
+        const value = priceSelect.value;
+        if (value === "under1000") return product.amount < 1000;
+        if (value === "1000to4000") return product.amount >= 1000 && product.amount <= 4000;
+        if (value === "over4000") return product.amount > 4000;
+        return true;
+      }
+
+      function renderCategories() {
+        categoryChips.innerHTML = categories
+          .map((category) => {
+            const active = category === activeCategory ? " active" : "";
+            return `<button class="chip${active}" type="button" data-category="${category}">${category}</button>`;
+          })
+          .join("");
+
+        categorySelect.innerHTML = categories
+          .map((category) => {
+            const value = category === "All" ? "all" : category;
+            return `<option value="${value}">${category === "All" ? "All categories" : category}</option>`;
+          })
+          .join("");
+      }
+
+      function renderProducts() {
+        const query = normalize(searchInput.value);
+        const filtered = products.filter((product) => {
+          const categoryMatch = activeCategory === "All" || product.category === activeCategory;
+          const searchMatch = normalize(`${product.name} ${product.category} ${product.tag}`).includes(query);
+          return categoryMatch && searchMatch && priceMatches(product);
+        });
+
+        productList.innerHTML = filtered
+          .map((product) => {
+            const message = encodeURIComponent(`Hello, I want to order ${product.name}`);
+            return `
+              <article class="product-card">
+                <img src="${product.image}" alt="${product.name}" loading="lazy" />
+                <div class="product-body">
+                  <div class="product-meta">
+                    <span>${product.category}</span>
+                    <span class="badge">${product.tag}</span>
+                  </div>
+                  <h3>${product.name}</h3>
+                  <p class="price">${product.price}</p>
+                  <a class="button button-dark" href="https://wa.me/${whatsappNumber}?text=${message}" target="_blank" rel="noreferrer">
+                    Inquire on WhatsApp
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        emptyState.classList.toggle("visible", filtered.length === 0);
+        resultCount.textContent = filtered.length === products.length
+          ? "Showing all products"
+          : `Showing ${filtered.length} of ${products.length} products`;
+      }
+
+      categoryChips.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        activeCategory = button.dataset.category;
+        categorySelect.value = activeCategory === "All" ? "all" : activeCategory;
+        renderCategories();
+        renderProducts();
+      });
+
+      categorySelect.addEventListener("change", () => {
+        activeCategory = categorySelect.value === "all" ? "All" : categorySelect.value;
+        renderCategories();
+        renderProducts();
+      });
+
+      priceSelect.addEventListener("change", renderProducts);
+      searchInput.addEventListener("input", renderProducts);
+
+      renderCategories();
+      renderProducts();
+    </script>
+  </body>
+</html>
